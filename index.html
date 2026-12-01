@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo AEVA · Reporte Meta Ads · Noviembre 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface2: #1a2235;
+  --border: rgba(255,255,255,0.07);
+  --accent: #7FECB7;
+  --accent2: #E3A836;
+  --text: #e8eaf0;
+  --muted: #6b7a9a;
+  --good: #10b981;
+  --warn: #f59e0b;
+  --bad: #ef4444;
+  --navy-mint: #7FECB7;
+  --gold: #E3A836;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--border);background:rgba(10,14,26,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.topbar-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:0.02em}
+.topbar-logo span{color:var(--navy-mint)}
+.topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.topbar-badge{background:rgba(127,236,183,0.12);color:var(--navy-mint);border:1px solid rgba(127,236,183,0.25);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:500;letter-spacing:0.06em;white-space:nowrap}
+.topbar-client{font-size:12px;color:var(--muted)}
+
+.report-header{position:relative;padding:48px 24px 40px;border-bottom:1px solid var(--border);overflow:hidden}
+.report-header::before{content:'';position:absolute;top:-80px;right:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(127,236,183,0.10) 0%,transparent 70%);pointer-events:none}
+.report-header::after{content:'';position:absolute;bottom:-100px;left:60px;width:300px;height:300px;background:radial-gradient(circle,rgba(227,168,54,0.06) 0%,transparent 70%);pointer-events:none}
+.header-tag{display:inline-block;background:rgba(127,236,183,0.12);color:var(--navy-mint);border:1px solid rgba(127,236,183,0.25);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px}
+.report-title{font-family:'Syne',sans-serif;font-size:clamp(28px,6vw,50px);font-weight:800;line-height:1.1;margin-bottom:8px}
+.report-title span{color:var(--navy-mint)}
+.report-subtitle{color:var(--muted);font-size:13px;font-weight:300;margin-bottom:28px}
+.header-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.meta-item{display:flex;flex-direction:column;gap:3px}
+.meta-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.meta-value{font-size:13px;font-weight:500}
+
+.section{padding:36px 24px;border-bottom:1px solid var(--border)}
+.section-title{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--navy-mint);margin-bottom:4px}
+.section-heading{font-family:'Syne',sans-serif;font-size:clamp(18px,4vw,26px);font-weight:700;margin-bottom:8px}
+.metric-explain{background:rgba(255,255,255,0.03);border-left:3px solid rgba(127,236,183,0.4);border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.metric-explain strong{color:var(--text)}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:20px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent-color,var(--accent))}
+.kpi-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.kpi-explain{font-size:9px;color:rgba(107,122,154,0.7);margin-bottom:6px;line-height:1.3;font-style:italic}
+.kpi-value{font-family:'Syne',sans-serif;font-size:clamp(20px,4vw,28px);font-weight:700;line-height:1}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.badge-new{background:rgba(127,236,183,0.18);color:var(--navy-mint);font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:6px}
+.badge-warn{background:rgba(245,158,11,0.15);color:var(--warn);font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:6px}
+.badge-good{background:rgba(16,185,129,0.15);color:var(--good);font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:6px}
+.badge-bad{background:rgba(239,68,68,0.15);color:var(--bad);font-size:10px;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:6px}
+
+.alert{display:flex;gap:12px;padding:16px;border-radius:12px;margin-top:14px;font-size:13px;line-height:1.5}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.alert-good{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2)}
+.alert-warn{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2)}
+.alert-bad{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2)}
+.alert-mint{background:rgba(127,236,183,0.06);border:1px solid rgba(127,236,183,0.2)}
+.alert-info{background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2)}
+
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border-radius:10px;border:1px solid var(--border)}
+.data-table{width:100%;border-collapse:collapse;min-width:560px}
+.data-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--surface)}
+.data-table td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:12px}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,0.02)}
+.data-table .num{text-align:right;font-variant-numeric:tabular-nums;font-family:'Syne',sans-serif;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.tag-tofu{background:rgba(127,236,183,0.15);color:var(--navy-mint)}
+.tag-zona{background:rgba(227,168,54,0.15);color:var(--gold)}
+.tag-rtg{background:rgba(124,58,237,0.15);color:#a78bfa}
+
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-size:11px;width:200px;flex-shrink:0;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-fill-mint{background:var(--navy-mint)}
+.bar-fill-gold{background:var(--gold)}
+.bar-fill-purple{background:#a78bfa}
+.bar-fill-bad{background:var(--bad)}
+.bar-val{font-size:11px;font-family:'Syne',sans-serif;font-weight:600;width:80px;text-align:right;color:var(--muted)}
+
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-accent{width:3px;height:16px;border-radius:2px;background:var(--navy-mint);flex-shrink:0}
+
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px}
+.dest-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.dest-card-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.dest-card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.dest-pct{font-size:11px;color:var(--muted);margin-bottom:14px}
+.dest-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.dest-metric-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:3px}
+.dest-metric-val{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.persona-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.persona-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--pc-color,var(--accent))}
+.persona-rank{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;color:var(--pc-color,var(--accent))}
+.persona-seg{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:10px}
+.persona-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.pm-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px}
+.pm-val{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+
+
+
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.ad-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative}
+.ad-rank{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.ad-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.ad-meta{font-size:11px;color:var(--muted);margin-bottom:12px}
+.ad-adset{font-size:10px;color:var(--muted);margin-bottom:12px}
+.ad-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--border)}
+.am-label{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:2px}
+.am-val{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+
+/* FUNNEL */
+.funnel-step{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.funnel-label{font-size:12px;width:180px;flex-shrink:0;color:var(--text)}
+.funnel-sublabel{font-size:10px;color:var(--muted);display:block}
+.funnel-bar-wrap{flex:1}
+.funnel-bar{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 12px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;min-width:40px}
+.funnel-pct{font-size:12px;font-weight:700;width:60px;text-align:right;flex-shrink:0;font-family:'Syne',sans-serif}
+.funnel-count{font-size:10px;color:var(--muted);width:70px;text-align:right;flex-shrink:0}
+
+.change-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+.change-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.change-content{flex:1}
+.change-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.change-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px}
+.change-desc{font-size:12px;color:var(--muted);line-height:1.4}
+
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px}
+.step-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.step-priority{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px}
+.priority-urgent{color:var(--bad)}
+.priority-important{color:var(--warn)}
+.priority-mid{color:#a78bfa}
+.step-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px}
+.step-body{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.step-list{list-style:none;padding:0}
+.step-list li{font-size:12px;padding:4px 0;padding-left:16px;position:relative;line-height:1.4;color:var(--muted)}
+.step-list li::before{content:'→';position:absolute;left:0;color:var(--navy-mint);font-size:10px;top:5px}
+
+.conclusion-body{font-size:14px;line-height:1.8;color:var(--text)}
+.conclusion-body p{margin-bottom:18px}
+.conclusion-body strong{color:var(--navy-mint);font-weight:600}
+.conclusion-highlight{background:rgba(127,236,183,0.06);border:1px solid rgba(127,236,183,0.2);border-radius:12px;padding:16px;margin-top:16px}
+.conclusion-highlight-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy-mint);margin-bottom:10px}
+.foco-list{list-style:none;padding:0}
+.foco-list li{font-size:13px;padding:8px 0;padding-left:20px;position:relative;border-bottom:1px solid var(--border);line-height:1.5}
+.foco-list li:last-child{border-bottom:none}
+.foco-list li::before{content:'◆';position:absolute;left:0;color:var(--navy-mint);font-size:8px;top:12px}
+
+.report-footer{padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface);border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.footer-brand{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy-mint)}
+.sub-heading{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin:24px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+</style><style>
+.vfunnel{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0}
+.vf-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.vf-lab{flex:0 0 92px}
+.vf-track{flex:1 1 auto}
+.vf-val{flex:0 0 62px}
+.vf-lab{font-size:11px;color:var(--muted);text-align:right}
+.vf-track{background:rgba(255,255,255,0.05);border-radius:4px;height:20px;overflow:hidden}
+.vf-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:600;color:var(--bg)}
+.vf-val{font-size:11px;font-weight:600;text-align:right;font-family:'Syne',sans-serif}
+.vcard{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent-color,var(--navy-mint));border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.vcard-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.vcard-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.vcard-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.vcard-kpis{display:flex;gap:14px;flex-wrap:wrap}
+.vk{text-align:right;margin-left:16px}
+.vcard-kpis>.vk:first-child{margin-left:0}
+.vk-l{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.vk-v{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.vret{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.vr-c{flex:1 1 90px}
+.vr-c{background:rgba(255,255,255,0.03);border-radius:6px;padding:6px 4px;text-align:center}
+.vr-l{font-size:9px;color:var(--muted)}
+.vr-v{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-top:2px}
+.vcard-read{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px;padding-top:9px;border-top:1px solid var(--border)}
+.vs-grid{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.vs-box{flex:1 1 300px}
+@media(max-width:700px){.vs-grid{grid-template-columns:1fr}.vret{grid-template-columns:repeat(3,1fr)}}
+.vs-box{border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.vs-t{font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.vs-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:700}
+.vs-s{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.recipe{background:linear-gradient(135deg,rgba(127,236,183,0.07),rgba(167,139,250,0.05));border:1px solid rgba(127,236,183,0.2);border-radius:12px;padding:18px 20px;margin-top:16px}
+.recipe-t{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy-mint);margin-bottom:10px}
+.recipe ol{margin:0;padding-left:18px}
+.recipe li{font-size:13px;color:var(--text);line-height:1.6;margin-bottom:7px}
+.recipe li strong{color:var(--navy-mint)}
+</style><style>
+.fixbox{background:linear-gradient(135deg,rgba(16,185,129,0.10),rgba(96,165,250,0.06));border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:20px 22px;margin:16px 0}
+.fixbox-t{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--good);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tl{margin:14px 0 4px;border-left:2px solid rgba(255,255,255,0.12);padding-left:16px}
+.tl-i{position:relative;padding-bottom:13px}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:'';position:absolute;left:-21px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--accent-c,var(--navy-mint));border:2px solid var(--bg)}
+.tl-d{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.tl-x{font-size:12.5px;color:var(--text);line-height:1.55;margin-top:2px}
+.cmp{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.cmp-b{flex:1 1 230px;border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.cmp-l{font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.cmp-n{font-family:'Syne',sans-serif;font-size:27px;font-weight:700}
+.cmp-s{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-logo">NAVY<span>MKT</span></div>
+  <div class="topbar-right">
+    <span class="topbar-client">Grupo AEVA Inmobiliaria</span>
+    <span class="topbar-badge">Noviembre 2026</span>
+    <span class="topbar-badge" style="background:rgba(227,168,54,0.12);color:var(--gold);border-color:rgba(227,168,54,0.25)">Meta Ads</span>
+  </div>
+</nav>
+
+<header class="report-header">
+  <div class="header-tag">📊 Reporte Mensual · Séptimo Ciclo</div>
+  <h1 class="report-title">Grupo <span>AEVA</span><br>Inmobiliaria</h1>
+  <p class="report-subtitle">Análisis completo de Meta Ads · Noviembre 2026 · Elaborado por Navy Marketing</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-label">Periodo</span><span class="meta-value">01 – 30 noviembre 2026</span></div>
+    <div class="meta-item"><span class="meta-label">Objetivo</span><span class="meta-value">Mensajes WhatsApp</span></div>
+    <div class="meta-item"><span class="meta-label">Moneda</span><span class="meta-value">MXN (pesos mexicanos)</span></div>
+    <div class="meta-item"><span class="meta-label">Campañas</span><span class="meta-value">8 con gasto (3 nuevas)</span></div>
+    <div class="meta-item"><span class="meta-label">Comparativa</span><span class="meta-value">vs Octubre 2026</span></div>
+    <div class="meta-item"><span class="meta-label">Elaborado por</span><span class="meta-value">Navy Marketing</span></div>
+  </div>
+</header>
+
+<!-- ===== 01 ===== -->
+<section class="section">
+  <p class="section-title">01</p>
+  <h2 class="section-heading">Resumen Ejecutivo</h2>
+  <div class="metric-explain">
+    <strong>¿Qué estamos midiendo?</strong> Los números más importantes de noviembre comparados con octubre (Δ%). Noviembre es el mes de <strong>mayor inversión y mayor volumen de la historia de la cuenta</strong>, con dos campañas de test nuevas. Pero hay un dato que condiciona la lectura de todo el mes y que explicamos en la sección 02: <strong>una parte de los anuncios nuevos muestra la misma huella que el conjunto con error de medición de octubre</strong>. Por eso damos siempre dos cifras: la que marca Meta y la prudente.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--accent-color:var(--gold)">
+      <div class="kpi-label">Gasto Total</div>
+      <div class="kpi-explain">Cuánto se invirtió en publicidad en Meta durante noviembre</div>
+      <div class="kpi-value">$70,829</div>
+      <div class="kpi-sub">MXN · 8 campañas · 30 días</div>
+      <span class="badge-warn">Δ +86.2% vs octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:#a78bfa">
+      <div class="kpi-label">Impresiones</div>
+      <div class="kpi-explain">Cuántas veces se mostró algún anuncio de AEVA</div>
+      <div class="kpi-value">857,222</div>
+      <div class="kpi-sub">veces mostrado el anuncio</div>
+      <span class="badge-good">Δ +28.3% vs octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:var(--good)">
+      <div class="kpi-label">Alcance por campaña</div>
+      <div class="kpi-explain">Personas alcanzadas, sumando las campañas (puede haber personas repetidas entre campañas)</div>
+      <div class="kpi-value">387,461</div>
+      <div class="kpi-sub">suma de las 8 campañas · ver nota</div>
+      <span class="badge-new">No comparable 1:1 con octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:var(--bad)">
+      <div class="kpi-label">CPM</div>
+      <div class="kpi-explain">Coste por cada 1,000 veces que se muestra el anuncio</div>
+      <div class="kpi-value">$82.63</div>
+      <div class="kpi-sub">MXN por cada 1,000 impresiones</div>
+      <span class="badge-bad">Δ +45.2% vs octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:var(--warn)">
+      <div class="kpi-label">CTR (Tasa de clic)</div>
+      <div class="kpi-explain">De cada 100 personas que ven el anuncio, cuántas hacen clic en el enlace</div>
+      <div class="kpi-value">1.893%</div>
+      <div class="kpi-sub">0.753% sin los anuncios con patrón anómalo</div>
+      <span class="badge-warn">Δ −10.3% vs octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:var(--good)">
+      <div class="kpi-label">Conversaciones Iniciadas</div>
+      <div class="kpi-explain">Personas que enviaron el primer mensaje a AEVA por WhatsApp según Meta</div>
+      <div class="kpi-value">1,911</div>
+      <div class="kpi-sub">mensajes WhatsApp iniciados según Meta</div>
+      <span class="badge-good">Δ +37.5% vs octubre</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:var(--warn)">
+      <div class="kpi-label">CPL según Meta</div>
+      <div class="kpi-explain">Cuánto costó que una persona escribiera a WhatsApp, tal como lo registra Meta</div>
+      <div class="kpi-value">$37.06</div>
+      <div class="kpi-sub">MXN por conversación · ver sección 02</div>
+      <span class="badge-good">Δ −13.2% vs $42.68 corregido de oct.</span>
+    </div>
+    <div class="kpi-card" style="--accent-color:#60a5fa">
+      <div class="kpi-label">CPL prudente</div>
+      <div class="kpi-explain">El mismo mes, sin los 25 anuncios que repiten la huella del error de octubre</div>
+      <div class="kpi-value">$59.16</div>
+      <div class="kpi-sub">965 conversaciones con $57,086</div>
+      <span class="badge-bad">Δ +38.6% vs $42.68 de octubre</span>
+    </div>
+  </div>
+
+  <div class="alert alert-warn">
+    <div class="alert-icon">🔍</div>
+    <div><strong>El dato más importante del mes: 25 anuncios concentran la mitad de las conversaciones con una huella sospechosa.</strong> Con el 19.4% del gasto ($13,743) registran el 49.5% de las conversaciones (946) a <strong>$14.53</strong>, con un CTR del 5.03% y solo 8 conversaciones por cada 100 clics. El resto de la cuenta convierte 20 de cada 100 clics. Es <strong>la misma huella que tenía el conjunto de octubre</strong> (51% de las conversaciones con el 23.6% del gasto, CPL $12.66, 6.4% de conversación por clic). Hasta contrastarlo con los WhatsApp reales, no podemos dar por buena la cifra de $37.06. Detalle en la sección 02.</div>
+  </div>
+  <div class="alert alert-bad">
+    <div class="alert-icon">📉</div>
+    <div><strong>La estructura que ya funcionaba se ha encarecido.</strong> Las cinco campañas que venían de octubre suman $41,450 y 680 conversaciones a <strong>$60.96</strong>. Las que más empeoran son la SIMPLIFICADA ($82.71, frente a $44.64 limpios en octubre), Monterrey TOFU ($48.01 frente a $31.87) y SIMILARES ($56.55 frente a $39.54). Parte se explica por el mercado: <strong>el CPM sube un 45.2%</strong>, de $56.91 a $82.63.</div>
+  </div>
+  <div class="alert alert-good">
+    <div class="alert-icon">✅</div>
+    <div><strong>Lo que sí mejora con datos fiables.</strong> El retargeting de Monterrey baja de $72.27 a <strong>$49.57</strong> (−31.4%) y cumple el objetivo de quedar por debajo de $50. Toda la retención de vídeo mejora por segundo mes (Hook Rate del 17.1% al 20.4%, ThruPlay 15s del 29.1% al 30.8%). Y dentro de los tests hay ganadores limpios: el conjunto <strong>ANTESDESPUES</strong> rinde a $27.66 sin ningún anuncio sospechoso.</div>
+  </div>
+</section>
+
+<!-- ===== 02 ===== -->
+<section class="section">
+  <p class="section-title">02</p>
+  <h2 class="section-heading">La Señal a Verificar: Anuncios con Patrón Anómalo</h2>
+  <div class="metric-explain">
+    <strong>Por qué esta sección va primero.</strong> En octubre aprendimos a reconocer la huella de un activo que registraba inicios de conversación de más: <strong>CTR muy alto, CPL muy bajo y muy pocas conversaciones por cada clic</strong>. En noviembre esa misma huella aparece en un grupo concreto de anuncios. No afirmamos que sea el mismo error: lo que decimos es que <strong>el patrón es idéntico y hay que verificarlo</strong> antes de tomar decisiones con esas cifras.
+  </div>
+
+  <div class="sub-heading">2a — Cómo hemos separado los anuncios</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Criterio: anuncios con más de 2,000 impresiones y un CTR (todos) por encima del 4%, es decir, más del doble de la media del resto de la cuenta (2.1%). Salen 25 anuncios: 22 de las dos campañas TEST y 3 copias en otras campañas.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Grupo</th><th class="num">Anuncios</th><th class="num">Gasto MXN</th><th class="num">% gasto</th><th class="num">Conversac.</th><th class="num">% conv.</th><th class="num">CPL</th><th class="num">CTR enlace</th><th class="num">Conv. por clic</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Patrón anómalo</strong></td><td class="num">25</td><td class="num">$13,743</td><td class="num">19.4%</td><td class="num">946</td><td class="num">49.5%</td><td class="num" style="color:var(--warn)">$14.53</td><td class="num">5.03%</td><td class="num" style="color:var(--bad)">8.2%</td></tr>
+        <tr><td>Resto de la cuenta</td><td class="num">307</td><td class="num">$57,086</td><td class="num">80.6%</td><td class="num">965</td><td class="num">50.5%</td><td class="num">$59.16</td><td class="num">0.75%</td><td class="num" style="color:var(--good)">20.4%</td></tr>
+        <tr><td style="color:var(--muted)">Referencia: conjunto afectado de octubre</td><td class="num">—</td><td class="num">$8,979</td><td class="num">23.6%</td><td class="num">709</td><td class="num">51.0%</td><td class="num">$12.66</td><td class="num">5.51%</td><td class="num">6.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading">2b — Los anuncios que más pesan</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Anuncio</th><th>Campaña</th><th class="num">Gasto</th><th class="num">Conv.</th><th class="num">CPL</th><th class="num">CTR (todos)</th><th class="num">Conv. por clic</th></tr></thead>
+      <tbody>
+        <tr><td>v5 · GEOGRÁFICO</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$2,347</td><td class="num">302</td><td class="num">$7.77</td><td class="num">10.67%</td><td class="num">7.3%</td></tr>
+        <tr><td>v5 · ECONÓMICO</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$1,674</td><td class="num">191</td><td class="num">$8.77</td><td class="num">8.04%</td><td class="num">9.2%</td></tr>
+        <tr><td>v4 · LEGALES</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$1,749</td><td class="num">99</td><td class="num">$17.66</td><td class="num">6.02%</td><td class="num">11.1%</td></tr>
+        <tr><td>v8 · LEGALES</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$810</td><td class="num">69</td><td class="num">$11.74</td><td class="num">12.98%</td><td class="num">15.2%</td></tr>
+        <tr><td>v2 · ABANDONADA</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$1,180</td><td class="num">60</td><td class="num">$19.66</td><td class="num">25.30%</td><td class="num">8.4%</td></tr>
+        <tr><td>v1 · FOTONOVELA</td><td><span class="tag tag-zona">Test Formatos</span></td><td class="num">$889</td><td class="num">36</td><td class="num">$24.69</td><td class="num">5.64%</td><td class="num">14.3%</td></tr>
+        <tr><td>v3 · BARDA</td><td><span class="tag tag-zona">Test Formatos</span></td><td class="num">$731</td><td class="num">34</td><td class="num">$21.51</td><td class="num">5.87%</td><td class="num">13.8%</td></tr>
+        <tr><td>v1 · OCUPADAS</td><td><span class="tag tag-tofu">Test Ángulos</span></td><td class="num">$491</td><td class="num">34</td><td class="num">$14.45</td><td class="num">8.15%</td><td class="num">4.0%</td></tr>
+        <tr><td>v8 · LEGALES (copia)</td><td><span class="tag tag-rtg">RTG ZMG</span></td><td class="num">$390</td><td class="num">25</td><td class="num">$15.62</td><td class="num">8.10%</td><td class="num">46.3%</td></tr>
+        <tr><td style="color:var(--muted)">16 anuncios más</td><td>—</td><td class="num">$3,482</td><td class="num">96</td><td class="num">$36.27</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-mint">
+    <div class="alert-icon">🧩</div>
+    <div><strong>Lo que hace sospechar que no es rendimiento real.</strong> Primero, la anomalía es <strong>de anuncio, no de ángulo</strong>: dentro del mismo conjunto GEOGRÁFICO, dos anuncios hacen 321 conversaciones a $9.09 y los otros nueve hacen 9 a $86.58. Si el ángulo funcionara, funcionaría en todas sus versiones. Segundo, el CTR de estos anuncios <strong>sube durante el mes</strong> (del 4–6% la primera semana al 13–15% la del 23 al 26 de noviembre) mientras el resto de la cuenta se mantiene plano en el 2%. Tercero, la proporción de conversaciones por clic es menos de la mitad que en el resto de la cuenta. Las tres cosas coinciden con lo que vimos en octubre.</div>
+  </div>
+
+  <div class="sub-heading">2c — Las dos lecturas del mes</div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-card-accent" style="background:var(--warn)"></div>
+      <div class="dest-card-title">Según Meta</div>
+      <div class="dest-pct">Todas las conversaciones registradas</div>
+      <div class="kpi-value" style="color:var(--warn)">$37.06</div>
+      <div class="dest-metrics">
+        <div><div class="dest-metric-label">Conversac.</div><div class="dest-metric-val">1,911</div></div>
+        <div><div class="dest-metric-label">Gasto</div><div class="dest-metric-val">$70,829</div></div>
+        <div><div class="dest-metric-label">vs oct.</div><div class="dest-metric-val" style="color:var(--good)">−13.2%</div></div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-accent" style="background:#60a5fa"></div>
+      <div class="dest-card-title">Lectura prudente ← la referencia</div>
+      <div class="dest-pct">Sin los 25 anuncios con patrón anómalo</div>
+      <div class="kpi-value" style="color:#60a5fa">$59.16</div>
+      <div class="dest-metrics">
+        <div><div class="dest-metric-label">Conversac.</div><div class="dest-metric-val">965</div></div>
+        <div><div class="dest-metric-label">Gasto</div><div class="dest-metric-val">$57,086</div></div>
+        <div><div class="dest-metric-label">vs oct.</div><div class="dest-metric-val" style="color:var(--bad)">+38.6%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">📌</div>
+    <div><strong>Cómo se resuelve — y cuál es la cifra real.</strong> La comprobación es directa: contar en el WhatsApp de AEVA cuántas conversaciones nuevas llegaron en noviembre y compararlo con las 1,911 de Meta. Si los WhatsApp reales se acercan a 1,911, los anuncios son buenos y hay que escalarlos. Si se acercan a 965, es el mismo problema de octubre y hay que apagarlos. <strong>Mientras no lo verifiquemos, la cifra de referencia del mes es $59.16</strong>, y es la que usamos en el resto del reporte para comparar con octubre. Siempre que una tabla se vea afectada, damos las dos.</div>
+  </div>
+</section>
+
+<!-- ===== 03 ===== -->
+<section class="section">
+  <p class="section-title">03</p>
+  <h2 class="section-heading">Inversión y Distribución del Presupuesto</h2>
+  <div class="metric-explain">
+    <strong>¿Qué vemos aquí?</strong> Cómo se repartieron los $70,829 entre las ocho campañas y cómo evolucionó el coste por conversación semana a semana.
+  </div>
+
+  <div class="sub-heading">3a — Reparto del presupuesto por campaña</div>
+  <div class="card">
+    <div class="bar-row"><div class="bar-label">TEST ÁNGULOS · nueva 2 nov</div><div class="bar-track"><div class="bar-fill bar-fill-mint" style="width:100%"></div></div><div class="bar-val">$17,462 · 24.7%</div></div>
+    <div class="bar-row"><div class="bar-label">SIMPLIFICADA · TOFU</div><div class="bar-track"><div class="bar-fill bar-fill-mint" style="width:95.2%"></div></div><div class="bar-val">$16,626 · 23.5%</div></div>
+    <div class="bar-row"><div class="bar-label">TEST FORMATOS · nueva 9 nov</div><div class="bar-track"><div class="bar-fill bar-fill-mint" style="width:64.5%"></div></div><div class="bar-val">$11,262 · 15.9%</div></div>
+    <div class="bar-row"><div class="bar-label">MTY TOFU · Monterrey</div><div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:57.5%"></div></div><div class="bar-val">$10,034 · 14.2%</div></div>
+    <div class="bar-row"><div class="bar-label">RTG ZMG · Retargeting</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:43.7%"></div></div><div class="bar-val">$7,623 · 10.8%</div></div>
+    <div class="bar-row"><div class="bar-label">SIMILARES · TOFU</div><div class="bar-track"><div class="bar-fill bar-fill-mint" style="width:24.3%"></div></div><div class="bar-val">$4,241 · 6.0%</div></div>
+    <div class="bar-row"><div class="bar-label">MTY MOFU · Retarg. Monterrey</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:16.8%"></div></div><div class="bar-val">$2,925 · 4.1%</div></div>
+    <div class="bar-row"><div class="bar-label">INTERACCIÓN · nueva</div><div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:3.8%"></div></div><div class="bar-val">$657 · 0.9%</div></div>
+  </div>
+
+  <div class="alert alert-mint">
+    <div class="alert-icon">💰</div>
+    <div><strong>Casi todo el crecimiento de la inversión ha ido a los tests.</strong> El gasto pasa de $38,040 a $70,829 (+$32,789), y $28,724 de ese aumento son las dos campañas TEST (ÁNGULOS y FORMATOS), que juntas se llevan el 40.6% del presupuesto. Las cinco campañas que venían de octubre crecen poco: de $38,040 a $41,450 (+9.0%). Las dos de retargeting se mantienen planas (RTG ZMG −0.4%, MTY MOFU −3.6%). Además entra una campaña pequeña de <strong>interacción</strong> ($657), con un objetivo distinto (ver 4c).</div>
+  </div>
+
+  <div class="sub-heading">3b — Evolución semanal</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Semana</th><th class="num">Gasto MXN</th><th class="num">Conv. (Meta)</th><th class="num">CPL Meta</th><th class="num">CPL prudente</th><th class="num">CTR enlace</th><th>Qué pasaba</th></tr></thead>
+      <tbody>
+        <tr><td>1 – 7 nov</td><td class="num">$13,835</td><td class="num">362</td><td class="num">$38.22</td><td class="num">$56.25</td><td class="num">1.365%</td><td><small>Arranca TEST ÁNGULOS (2 nov)</small></td></tr>
+        <tr><td>8 – 14 nov</td><td class="num">$16,588</td><td class="num">432</td><td class="num">$38.40</td><td class="num">$59.03</td><td class="num">1.493%</td><td><small>Arranca TEST FORMATOS (9 nov) · sin entrega el 12</small></td></tr>
+        <tr><td>15 – 21 nov</td><td class="num">$17,654</td><td class="num">539</td><td class="num">$32.75</td><td class="num">$52.27</td><td class="num">2.488%</td><td><small>Mejor semana en las dos lecturas</small></td></tr>
+        <tr><td>22 – 28 nov</td><td class="num">$17,312</td><td class="num">436</td><td class="num">$39.71</td><td class="num">$65.55</td><td class="num">2.038%</td><td><small>Se encarece la base limpia</small></td></tr>
+        <tr><td>29 – 30 nov</td><td class="num">$5,440</td><td class="num">143</td><td class="num">$38.04</td><td class="num">$77.82</td><td class="num">2.239%</td><td><small>Cierre de mes más caro</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">📈</div>
+    <div><strong>La línea de Meta es plana; la prudente empeora a final de mes.</strong> Según Meta, el CPL se mueve entre $33 y $40 todas las semanas. Pero sin los anuncios con patrón anómalo, la base limpia pasa de $52.27 en la tercera semana a $65.55 en la cuarta y $77.82 en los dos últimos días. Es decir: <strong>los anuncios sospechosos están tapando un deterioro real de la cuenta en la segunda mitad del mes</strong>.</div>
+  </div>
+
+  <div class="sub-heading">3c — Días destacados</div>
+  <div class="three-col">
+    <div class="card"><div class="card-title"><div class="card-accent"></div>Mayor volumen</div><p style="font-size:12px;color:var(--muted)"><strong style="color:var(--text)">14 de noviembre</strong> — $4,557 de gasto y 115 conversaciones ($39.63). Es el día con más inversión y más conversaciones del mes.</p></div>
+    <div class="card"><div class="card-title"><div class="card-accent" style="background:var(--bad)"></div>Día sin entrega</div><p style="font-size:12px;color:var(--muted)"><strong style="color:var(--text)">12 de noviembre</strong> — la cuenta no entregó nada, y el 11 solo gastó $371. Es la única interrupción del mes; conviene revisar en el administrador qué la provocó.</p></div>
+    <div class="card"><div class="card-title"><div class="card-accent" style="background:var(--warn)"></div>Día más caro</div><p style="font-size:12px;color:var(--muted)"><strong style="color:var(--text)">28 de noviembre</strong> — $2,242 y 39 conversaciones ($57.48 según Meta). Del 27 al 29 los tres días superan los $47.</p></div>
+  </div>
+</section>
+
+<!-- ===== 04 ===== -->
+<section class="section">
+  <p class="section-title">04</p>
+  <h2 class="section-heading">Análisis por Campaña — Δ% vs Octubre</h2>
+  <div class="metric-explain">
+    <strong>¿Qué vemos aquí?</strong> El rendimiento de cada campaña comparado con octubre. Para la SIMPLIFICADA usamos como referencia de octubre su CPL limpio ($44.64), sin el conjunto afectado. Las dos campañas TEST son nuevas y no tienen comparativa.
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Campaña</th><th>Tipo</th><th class="num">Gasto MXN</th><th class="num">Conv.</th><th class="num">CPL nov.</th><th class="num">CPL oct.</th><th class="num">Δ CPL</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr><td>AEVA_TEST_ÁNGULOS_PROS</td><td><span class="tag tag-tofu">TOFU</span></td><td class="num">$17,462</td><td class="num">950</td><td class="num">$18.38</td><td class="num">—</td><td class="num">Nueva</td><td><small style="color:var(--warn)">⚠️ 13 de sus anuncios tienen el patrón anómalo (813 conv.). Sin ellos: <strong>$55.60</strong> (138 conv.).</small></td></tr>
+        <tr><td>(SIMPLIFICADA) TOFU_…_0626</td><td><span class="tag tag-tofu">TOFU</span></td><td class="num">$16,626</td><td class="num">201</td><td class="num">$82.71</td><td class="num">$44.64</td><td class="num" style="color:var(--bad)">+85.3% ↑</td><td><small style="color:var(--bad)">🔴 La más cara de la cuenta. Datos limpios: ningún anuncio sospechoso. Frecuencia 2.87×.</small></td></tr>
+        <tr><td>AEVA_TEST_FORMATOS_PROS</td><td><span class="tag tag-tofu">TOFU</span></td><td class="num">$11,262</td><td class="num">281</td><td class="num">$40.08</td><td class="num">—</td><td class="num">Nueva</td><td><small style="color:var(--warn)">⚠️ 9 anuncios con patrón anómalo (103 conv.). Sin ellos: <strong>$46.66</strong> (178 conv.).</small></td></tr>
+        <tr><td>AEVA MTY_ TOFU_ Interacción/ABO-k</td><td><span class="tag tag-zona">MTY</span></td><td class="num">$10,034</td><td class="num">209</td><td class="num">$48.01</td><td class="num">$31.87</td><td class="num" style="color:var(--bad)">+50.6% ↑</td><td><small style="color:var(--warn)">⚠️ Con solo un 8.6% más de presupuesto, se encarece un 50.6%.</small></td></tr>
+        <tr><td>(MOFU+BOFU) RTG_…_0526</td><td><span class="tag tag-rtg">RTG</span></td><td class="num">$7,623</td><td class="num">136</td><td class="num">$56.05</td><td class="num">$57.09</td><td class="num" style="color:var(--good)">−1.8% ↓</td><td><small>Estable. El CTR de enlace sube del 0.445% al 0.504%, pero sigue lejos del 0.8% fijado.</small></td></tr>
+        <tr><td>(SIMILARES) TOFU_…_0726</td><td><span class="tag tag-tofu">TOFU</span></td><td class="num">$4,241</td><td class="num">75</td><td class="num">$56.55</td><td class="num">$39.54</td><td class="num" style="color:var(--bad)">+43.0% ↑</td><td><small style="color:var(--warn)">⚠️ Pierde la recuperación de octubre con un 17.9% más de presupuesto.</small></td></tr>
+        <tr><td>AEVA MTY _MOFU_ Interacción/CBO</td><td><span class="tag tag-rtg">RTG MTY</span></td><td class="num">$2,925</td><td class="num">59</td><td class="num">$49.57</td><td class="num">$72.27</td><td class="num" style="color:var(--good)">−31.4% ↓</td><td><small style="color:var(--good)">✅ La mejora del mes. Pero la frecuencia sube a 3.78×: el problema de audiencia sigue ahí.</small></td></tr>
+        <tr><td>AEVA | INT | INTERACCIÓN Diario</td><td><span class="tag tag-zona">Interacción</span></td><td class="num">$657</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">Nueva</td><td><small>Objetivo de interacción, no de mensajes. Ver 4c.</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-bad">
+    <div class="alert-icon">🔴</div>
+    <div><strong>La SIMPLIFICADA es el problema más claro del mes, y no tiene nada que ver con la medición.</strong> Ninguno de sus anuncios tiene el patrón anómalo, así que sus cifras son fiables: $16,626 para 201 conversaciones a $82.71, casi el doble de los $44.64 limpios de octubre. El 90% de su gasto está en un solo conjunto (INTERESES_BROAD_02 v2 – nueva, $14,976 a $82.28) y el 52% en dos vídeos: <strong>Reel Axel Versión Largo</strong> ($6,067 a $121.34) y <strong>ADEUDOS v4</strong> ($2,597 a $118.06). En octubre dijimos que había que darle 14 días a este conjunto para salir de aprendizaje; ha tenido 40 y no ha bajado de $80.</div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">📍</div>
+    <div><strong>Monterrey sigue siendo la plaza más barata, aunque se encarece.</strong> Con el desglose por región, las dos campañas TEST corren al 100% en Jalisco, así que ya podemos asignarlas. <strong>Guadalajara</strong> (SIMPLIFICADA, RTG ZMG, SIMILARES y los dos tests) suma $57,214 y 1,643 conversaciones: $34.82 según Meta, pero <strong>$62.79 en la lectura prudente</strong> (702 conversaciones), frente a los $48.09 corregidos de octubre (+30.6%). <strong>Monterrey</strong> (MTY TOFU y MTY MOFU) suma $12,959 y 268 conversaciones: $48.35 según Meta y <strong>$46.97 en la lectura prudente</strong>, frente a $36.98 en octubre (+27.0%). Con datos limpios, Monterrey es un 25% más barata. Ojo con un matiz que explicamos en la sección 05: el retargeting de Monterrey no está gastando solo en Monterrey.</div>
+  </div>
+
+  <div class="sub-heading">4a — Rendimiento por conjunto de anuncios (estructura estable)</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Conjunto de anuncios</th><th>Campaña</th><th class="num">Gasto</th><th class="num">Alcance</th><th class="num">Frec.</th><th class="num">Conv.</th><th class="num">CPL nov.</th><th class="num">CPL oct.</th></tr></thead>
+      <tbody>
+        <tr><td>INTERESES_BROAD_02 v2 – nueva</td><td>SIMPLIFICADA</td><td class="num">$14,976</td><td class="num">52,246</td><td class="num">2.76×</td><td class="num">182</td><td class="num" style="color:var(--bad)">$82.28</td><td class="num">$46.27</td></tr>
+        <tr><td>MOFU_BROAD_BROAD</td><td>RTG ZMG</td><td class="num">$7,623</td><td class="num">48,005</td><td class="num">1.77×</td><td class="num">136</td><td class="num">$56.05</td><td class="num">$57.09</td></tr>
+        <tr><td>MTY /TOFU/ Intereses – Crédito, Préstamo</td><td>MTY TOFU</td><td class="num">$3,540</td><td class="num">18,348</td><td class="num">1.75×</td><td class="num">98</td><td class="num" style="color:var(--good)">$36.12</td><td class="num">$26.19</td></tr>
+        <tr><td>MTY /TOFU/ Públicos similares 1%</td><td>MTY TOFU</td><td class="num">$3,536</td><td class="num">22,643</td><td class="num">1.79×</td><td class="num">79</td><td class="num">$44.76</td><td class="num">$34.16</td></tr>
+        <tr><td>MTY /TOFU/ Segmentación Abierta</td><td>MTY TOFU</td><td class="num">$2,958</td><td class="num">19,033</td><td class="num">1.61×</td><td class="num">32</td><td class="num" style="color:var(--bad)">$92.43</td><td class="num">$38.22</td></tr>
+        <tr><td>Interactuaron 90 días</td><td>MTY MOFU</td><td class="num">$1,804</td><td class="num">4,673</td><td class="num">2.99×</td><td class="num">46</td><td class="num" style="color:var(--good)">$39.22</td><td class="num">$86.33</td></tr>
+        <tr><td>INTERESES_BROAD_02 v2 – nueva 2</td><td>SIMPLIFICADA</td><td class="num">$1,392</td><td class="num">5,757</td><td class="num">1.47×</td><td class="num">15</td><td class="num">$92.79</td><td class="num">$32.87</td></tr>
+        <tr><td>TOPMIX_LAL1_BROAD (4 conjuntos)</td><td>SIMILARES</td><td class="num">$4,241</td><td class="num">33,911</td><td class="num">1.31×</td><td class="num">75</td><td class="num">$56.55</td><td class="num">$39.54</td></tr>
+        <tr><td>Interactuaron 30 días</td><td>MTY MOFU</td><td class="num">$1,121</td><td class="num">3,457</td><td class="num">2.67×</td><td class="num">13</td><td class="num" style="color:var(--bad)">$86.22</td><td class="num">$56.80</td></tr>
+        <tr><td>INTERESES_BROAD_02 v2 – nueva 3</td><td>SIMPLIFICADA</td><td class="num">$258</td><td class="num">1,203</td><td class="num">1.31×</td><td class="num">4</td><td class="num">$64.55</td><td class="num">$35.13</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-mint">
+    <div class="alert-icon">🧪</div>
+    <div><strong>Intereses – Crédito/Préstamo de Monterrey sigue siendo el conjunto más barato de la estructura estable</strong> ($36.12), aunque sube desde $26.19. En octubre lo señalamos como el primer candidato a escalar, y este mes ha recibido un 10% más ($3,222 → $3,540). Su vecino <strong>Segmentación Abierta</strong> se ha desplomado: de $38.22 a $92.43, con solo 32 conversaciones; es el conjunto que más arrastra a Monterrey TOFU. En el retargeting de Monterrey, el giro es total: <strong>Interactuaron 90 días</strong> pasa de ser el conjunto más caro de octubre ($86.33) a uno de los más baratos ($39.22), mientras <strong>Interactuaron 30 días</strong> se queda en $86.22.</div>
+  </div>
+
+  <div class="sub-heading">4b — Las dos campañas TEST, conjunto a conjunto</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px">TEST ÁNGULOS prueba seis mensajes (arranca el 2 de noviembre) y TEST FORMATOS seis formatos de estático (arranca el 9). La columna clave es la última: el CPL de cada conjunto sin sus anuncios con patrón anómalo.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Conjunto</th><th>Test</th><th class="num">Gasto</th><th class="num">Conv. Meta</th><th class="num">CPL Meta</th><th class="num">Conv. de anuncios anómalos</th><th class="num">CPL limpio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ANTESDESPUÉS</strong> ⭐</td><td>Formatos</td><td class="num">$2,217</td><td class="num">80</td><td class="num">$27.71</td><td class="num">13</td><td class="num" style="color:var(--good)"><strong>$27.66</strong> (67)</td></tr>
+        <tr><td><strong>OCUPADAS</strong></td><td>Ángulos</td><td class="num">$2,649</td><td class="num">93</td><td class="num">$28.48</td><td class="num">34</td><td class="num" style="color:var(--good)"><strong>$34.50</strong> (59)</td></tr>
+        <tr><td>BARDA</td><td>Formatos</td><td class="num">$2,279</td><td class="num">70</td><td class="num">$32.56</td><td class="num">48</td><td class="num">$36.88 (22)</td></tr>
+        <tr><td>CARRUSEL</td><td>Formatos</td><td class="num">$2,214</td><td class="num">43</td><td class="num">$51.49</td><td class="num">0</td><td class="num">$51.49 (43)</td></tr>
+        <tr><td>RESEÑAS</td><td>Formatos</td><td class="num">$1,951</td><td class="num">32</td><td class="num">$60.96</td><td class="num">0</td><td class="num">$60.96 (32)</td></tr>
+        <tr><td>LEGALES</td><td>Ángulos</td><td class="num">$3,222</td><td class="num">179</td><td class="num">$18.00</td><td class="num">168</td><td class="num">$60.32 (11)</td></tr>
+        <tr><td>ECONÓMICO</td><td>Ángulos</td><td class="num">$3,323</td><td class="num">219</td><td class="num">$15.17</td><td class="num">196</td><td class="num">$62.83 (23)</td></tr>
+        <tr><td>ABANDONADA</td><td>Ángulos</td><td class="num">$2,537</td><td class="num">95</td><td class="num">$26.71</td><td class="num">81</td><td class="num">$66.50 (14)</td></tr>
+        <tr><td>CONFIANZA</td><td>Ángulos</td><td class="num">$2,033</td><td class="num">35</td><td class="num">$58.09</td><td class="num">13</td><td class="num">$82.69 (22)</td></tr>
+        <tr><td>FOTONOVELA</td><td>Formatos</td><td class="num">$2,047</td><td class="num">53</td><td class="num">$38.63</td><td class="num">42</td><td class="num">$83.79 (11)</td></tr>
+        <tr><td>GEOGRÁFICO</td><td>Ángulos</td><td class="num">$3,697</td><td class="num">330</td><td class="num">$11.20</td><td class="num">321</td><td class="num" style="color:var(--bad)">$86.58 (9)</td></tr>
+        <tr><td>TARJETACIFRA</td><td>Formatos</td><td class="num">$553</td><td class="num">3</td><td class="num">$184.48</td><td class="num">0</td><td class="num">Apagado 16 nov</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-good">
+    <div class="alert-icon">🏁</div>
+    <div><strong>Qué dicen los tests con datos limpios.</strong> El ranking se da la vuelta. Los conjuntos que parecían ganadores según Meta (GEOGRÁFICO a $11.20, ECONÓMICO a $15.17, LEGALES a $18.00) <strong>deben casi todas sus conversaciones a uno o dos anuncios sospechosos</strong>; sin ellos están entre $60 y $87. Los ganadores reales son <strong>ANTESDESPUÉS</strong> ($27.66 con 67 conversaciones, el mejor de la cuenta con volumen) y <strong>OCUPADAS</strong> ($34.50 con 59). El anuncio limpio más barato de todo el mes con al menos 10 conversaciones es <strong>v2 ANTESDESPUÉS</strong>: $1,331 para 66 conversaciones ($20.16). En conjunto, los tests limpios rinden a $50.56 (316 conversaciones), mejor que la estructura antigua ($60.96).</div>
+  </div>
+
+  <div class="sub-heading">4c — La campaña nueva de interacción</div>
+  <div class="three-col">
+    <div class="card"><div class="dest-metric-label">Gasto</div><div class="dest-metric-val">$657</div><p style="font-size:11px;color:var(--muted);margin-top:6px">CPM de $14.11: casi seis veces más barato que la media</p></div>
+    <div class="card"><div class="dest-metric-label">Interacciones con publicación</div><div class="dest-metric-val">31,018</div><p style="font-size:11px;color:var(--muted);margin-top:6px">$0.02 por interacción</p></div>
+    <div class="card"><div class="dest-metric-label">ThruPlays 15s</div><div class="dest-metric-val">13,412</div><p style="font-size:11px;color:var(--muted);margin-top:6px">46,557 impresiones · 36,117 personas</p></div>
+  </div>
+  <div class="alert alert-mint">
+    <div class="alert-icon">💬</div>
+    <div>Esta campaña no busca mensajes sino interacción y visualizaciones de vídeo, así que no se mide por CPL y la dejamos fuera de los cálculos de vídeo. Su función es generar audiencia barata (personas que ven e interactúan) para alimentar después el retargeting. Con $657 ha conseguido 13,412 personas que han visto 15 segundos de vídeo: <strong>es la forma más barata de ensanchar la audiencia del retargeting</strong>, que es justo lo que necesita Monterrey MOFU.</div>
+  </div>
+</section>
+
+<!-- ===== 05 ===== -->
+<section class="section">
+  <p class="section-title">05</p>
+  <h2 class="section-heading">Audiencias y Perfil Demográfico</h2>
+  <div class="metric-explain">
+    <strong>¿Qué vemos aquí?</strong> Quién responde a los anuncios por edad y por género, y dónde cae la inversión por región. Damos el CPL según Meta y el prudente (sin los anuncios con patrón anómalo). Meta no reporta conversaciones por región, así que en la tabla de regiones solo hay gasto, CPM y CTR, igual que en octubre.
+  </div>
+
+  <div class="sub-heading">5a — Por tramo de edad</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Tramo de edad</th><th class="num">Gasto MXN</th><th class="num">% gasto</th><th class="num">Conv. Meta</th><th class="num">CPL Meta</th><th class="num">CPL prudente</th><th class="num">CPL oct. corregido</th><th class="num">CTR (todos)</th></tr></thead>
+      <tbody>
+        <tr><td>18–24 años</td><td class="num">$797</td><td class="num">1.1%</td><td class="num">21</td><td class="num">$37.97</td><td class="num">$36.62</td><td class="num">$94.05</td><td class="num">2.989%</td></tr>
+        <tr><td>25–34 años</td><td class="num">$6,405</td><td class="num">9.0%</td><td class="num">107</td><td class="num">$59.86</td><td class="num">$59.52</td><td class="num">$35.99</td><td class="num">1.909%</td></tr>
+        <tr><td>35–44 años</td><td class="num">$18,915</td><td class="num">26.7%</td><td class="num">400</td><td class="num">$47.29</td><td class="num" style="color:var(--bad)">$65.75</td><td class="num">$50.58</td><td class="num">2.488%</td></tr>
+        <tr><td>45–54 años</td><td class="num">$20,817</td><td class="num">29.4%</td><td class="num">489</td><td class="num">$42.57</td><td class="num" style="color:var(--bad)">$62.92</td><td class="num">$45.73</td><td class="num">3.788%</td></tr>
+        <tr><td>55–64 años</td><td class="num">$14,114</td><td class="num">19.9%</td><td class="num">460</td><td class="num">$30.68</td><td class="num">$55.40</td><td class="num">$36.55</td><td class="num">6.490%</td></tr>
+        <tr><td>65+ años ⭐</td><td class="num">$9,724</td><td class="num">13.7%</td><td class="num">434</td><td class="num">$22.41</td><td class="num" style="color:var(--good)">$45.36</td><td class="num">$26.87</td><td class="num">8.871%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-mint">
+    <div class="alert-icon">🎯</div>
+    <div><strong>El público mayor sigue siendo el mejor activo, por quinto mes seguido.</strong> Con la lectura prudente, el 55+ rinde a <strong>$51.42</strong> frente a los <strong>$64.27</strong> de los tramos 35–54, y el 65+ vuelve a ser el tramo más barato con volumen ($45.36). El 55+ sube del 30.9% al <strong>33.7% del presupuesto</strong>, todavía por debajo del 35% fijado. Un matiz: buena parte de los anuncios con patrón anómalo se concentra en los tramos mayores (el CTR del 65+ es del 8.9%), por eso la diferencia entre las dos lecturas es tan grande en el 55+.</div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">🚫</div>
+    <div><strong>El tramo 18–24 no se ha excluido</strong> (sigue recibiendo $797). Este mes sale barato ($36.62 con 19 conversaciones), pero la muestra es muy pequeña y el argumento de fondo no cambia: a los 18–24 casi nadie tiene una vivienda con crédito Infonavit. El que sí preocupa es el <strong>25–34</strong>: $6,405 a $59.52, cuando en octubre iba a $35.99.</div>
+  </div>
+
+  <div class="sub-heading">5b — Por género</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="card-accent" style="background:#f472b6"></div>Mujer · 46.3% del gasto</div>
+      <div class="dest-metrics" style="grid-template-columns:repeat(3,1fr)">
+        <div><div class="dest-metric-label">Gasto</div><div class="dest-metric-val">$32,820</div></div>
+        <div><div class="dest-metric-label">Conv. Meta</div><div class="dest-metric-val">937</div></div>
+        <div><div class="dest-metric-label">CPL Meta</div><div class="dest-metric-val">$35.03</div></div>
+        <div><div class="dest-metric-label">CPL prudente</div><div class="dest-metric-val" style="color:var(--good)">$55.56</div></div>
+        <div><div class="dest-metric-label">Conv. prudente</div><div class="dest-metric-val">467</div></div>
+        <div><div class="dest-metric-label">CTR enlace</div><div class="dest-metric-val">2.074%</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-accent" style="background:#60a5fa"></div>Hombre · 52.9% del gasto</div>
+      <div class="dest-metrics" style="grid-template-columns:repeat(3,1fr)">
+        <div><div class="dest-metric-label">Gasto</div><div class="dest-metric-val">$37,503</div></div>
+        <div><div class="dest-metric-label">Conv. Meta</div><div class="dest-metric-val">962</div></div>
+        <div><div class="dest-metric-label">CPL Meta</div><div class="dest-metric-val">$38.98</div></div>
+        <div><div class="dest-metric-label">CPL prudente</div><div class="dest-metric-val" style="color:var(--warn)">$62.53</div></div>
+        <div><div class="dest-metric-label">Conv. prudente</div><div class="dest-metric-val">491</div></div>
+        <div><div class="dest-metric-label">CTR enlace</div><div class="dest-metric-val">1.772%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-mint">
+    <div class="alert-icon">👥</div>
+    <div><strong>Este mes las mujeres sí salen más baratas, y la diferencia aguanta la lectura prudente.</strong> En octubre, con los datos corregidos, había empate técnico ($42.86 frente a $42.55). En noviembre las mujeres convierten a <strong>$55.56</strong> frente a <strong>$62.53</strong> de los hombres (un 11% más baratas), y lo mismo pasa según Meta ($35.03 frente a $38.98). Y sin embargo el presupuesto se ha movido al revés: los hombres pasan del 47.9% al <strong>52.9% del gasto</strong>. La diferencia más clara está en Monterrey TOFU (mujeres $43.23, hombres $54.00); en la SIMPLIFICADA hay empate ($82.47 frente a $81.70). Es un solo mes de ventaja, así que no proponemos sesgar el presupuesto todavía, pero sí vigilarlo en diciembre.</div>
+  </div>
+
+  <div class="sub-heading">5c — Por región</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Región</th><th class="num">Gasto MXN</th><th class="num">% del gasto</th><th class="num">CPM</th><th class="num">CPM oct.</th><th class="num">CTR enlace</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td>Jalisco</td><td class="num">$58,552</td><td class="num">82.7%</td><td class="num">$79.54</td><td class="num">$50.99</td><td class="num">1.998%</td><td><small>Zona Metropolitana de Guadalajara · todas las campañas salvo las de Monterrey</small></td></tr>
+        <tr><td>Nuevo León</td><td class="num">$11,271</td><td class="num">15.9%</td><td class="num">$101.30</td><td class="num">$80.27</td><td class="num">1.274%</td><td><small>Monterrey</small></td></tr>
+        <tr><td>Otros 40+ estados y países</td><td class="num">$1,007</td><td class="num">1.4%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><small>Casi todo sale del retargeting de Monterrey (ver abajo)</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">🎯</div>
+    <div><strong>La subida del CPM es sobre todo de Guadalajara.</strong> Mostrar el anuncio en Jalisco cuesta un <strong>56% más</strong> que en octubre ($50.99 → $79.54), y en Nuevo León un 26% más ($80.27 → $101.30). La distancia entre las dos plazas se ha estrechado: Monterrey ya solo es un 27% más cara de mostrar, frente al 57% de octubre. Guadalajara pasa del 71.4% al <strong>82.7% del gasto</strong> porque los dos tests corren solo en Jalisco, así que Monterrey pierde peso (del 27.2% al 15.9%) justo cuando es la plaza más barata por conversación.</div>
+  </div>
+  <div class="alert alert-bad">
+    <div class="alert-icon">🗺️</div>
+    <div><strong>El retargeting de Monterrey solo gasta el 42% en Monterrey.</strong> De sus $2,925, únicamente $1,240 caen en Nuevo León; $692 (23.7%) van a Jalisco y <strong>$993 (34%) se reparten entre más de 40 regiones</strong> de todo México e incluso del extranjero (Tamaulipas, Estado de México, Michoacán, Veracruz, Texas…). Es una audiencia de personas que interactuaron con AEVA sin filtro geográfico. Esto cambia la lectura de su mejora a $49.57: Meta no da conversaciones por región, así que <strong>no sabemos cuántas de sus 59 conversaciones vienen de Monterrey</strong>. Acción: limitar la campaña a Nuevo León (y dejar Jalisco para el RTG ZMG).</div>
+  </div>
+</section>
+
+<!-- ===== 06 ===== -->
+<section class="section">
+  <p class="section-title">06</p>
+  <h2 class="section-heading">Ubicaciones y Frecuencia</h2>
+  <div class="sub-heading">6a — Dónde se muestran los anuncios</div>
+  <div class="metric-explain">
+    <strong>¿Qué es el placement?</strong> El sitio concreto donde Meta enseña el anuncio: el muro de Facebook, los Reels, Instagram, el estado de WhatsApp… Este mes aparece Audience Network (red de apps externas) con más peso, por las campañas TEST.
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Dónde se muestra</th><th class="num">Gasto MXN</th><th class="num">% gasto</th><th class="num">Conv. Meta</th><th class="num">CPL Meta</th><th class="num">CPL prudente</th><th class="num">CPM</th><th class="num">CPL oct.</th></tr></thead>
+      <tbody>
+        <tr><td>Instagram Reels ⭐</td><td class="num">$4,877</td><td class="num">6.9%</td><td class="num">143</td><td class="num">$34.10</td><td class="num" style="color:var(--good)">$32.71</td><td class="num">$164.38</td><td class="num">$21.94</td></tr>
+        <tr><td>Facebook Feed · el motor</td><td class="num">$38,133</td><td class="num">53.8%</td><td class="num">1,106</td><td class="num">$34.48</td><td class="num" style="color:var(--bad)">$66.11</td><td class="num">$75.45</td><td class="num">$25.10</td></tr>
+        <tr><td>Facebook Reels</td><td class="num">$18,733</td><td class="num">26.4%</td><td class="num">483</td><td class="num">$38.78</td><td class="num">$55.37</td><td class="num">$100.71</td><td class="num">$33.54</td></tr>
+        <tr><td>Facebook Stories</td><td class="num">$1,399</td><td class="num">2.0%</td><td class="num">34</td><td class="num">$41.16</td><td class="num">$40.44</td><td class="num">$390.69</td><td class="num">$40.38</td></tr>
+        <tr><td>Reels in-stream</td><td class="num">$591</td><td class="num">0.8%</td><td class="num">13</td><td class="num">$45.46</td><td class="num">$43.71</td><td class="num">$147.20</td><td class="num">$93.57</td></tr>
+        <tr><td>Instagram Stories</td><td class="num">$575</td><td class="num">0.8%</td><td class="num">10</td><td class="num">$57.54</td><td class="num">$53.68</td><td class="num">$165.54</td><td class="num">$37.33</td></tr>
+        <tr><td>Anuncios en Facebook Reels</td><td class="num">$544</td><td class="num">0.8%</td><td class="num">9</td><td class="num">$60.45</td><td class="num">$68.23</td><td class="num">$13.17</td><td class="num">$39.62</td></tr>
+        <tr><td>Instagram Feed</td><td class="num">$1,528</td><td class="num">2.2%</td><td class="num">24</td><td class="num">$63.65</td><td class="num" style="color:var(--bad)">$102.85</td><td class="num">$163.48</td><td class="num">$75.12</td></tr>
+        <tr><td>Audience Network (nativo y vídeo)</td><td class="num">$2,546</td><td class="num">3.6%</td><td class="num">37</td><td class="num">$68.81</td><td class="num">$65.56</td><td class="num">$82.72</td><td class="num">—</td></tr>
+        <tr><td>WhatsApp Estado</td><td class="num">$1,149</td><td class="num">1.6%</td><td class="num">16</td><td class="num">$71.83</td><td class="num">$71.80</td><td class="num">$56.66</td><td class="num">$33.71</td></tr>
+        <tr><td>Marketplace</td><td class="num">$570</td><td class="num">0.8%</td><td class="num">35</td><td class="num">$16.28</td><td class="num">$46.22</td><td class="num">$31.15</td><td class="num">—</td></tr>
+        <tr><td>Resto (búsqueda, perfil y otros)</td><td class="num">$182</td><td class="num">0.3%</td><td class="num">2</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-mint">
+    <div class="alert-icon">📱</div>
+    <div><strong>Instagram Reels es el placement más eficiente por tercer mes seguido, y es el único que aguanta la lectura prudente.</strong> Recibe más del doble que en octubre ($2,259 → $4,877) y su CPL limpio queda en <strong>$32.71</strong>, el mejor de la cuenta, casi sin diferencia con el de Meta ($34.10): apenas lleva anuncios con patrón anómalo. En cambio, el <strong>Feed de Facebook</strong> es donde se concentra el problema: según Meta va a $34.48, pero sin los anuncios sospechosos va a $66.11.</div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">✂️</div>
+    <div><strong>Las exclusiones de placements no se han aplicado</strong> y el saldo es mixto: Reels in-stream mejora mucho ($93.57 → $43.71) e Instagram Feed sigue siendo el peor (<strong>$102.85</strong> en limpio, $1,528 de gasto). WhatsApp Estado se encarece (de $33.71 a $71.80) y Audience Network, que casi no existía en octubre, se lleva $2,546 a $65.56. <strong>Por plataforma</strong>, Facebook concentra el 84.9% del gasto ($60,153), Instagram el 9.9% ($6,980), Audience Network el 3.6% y WhatsApp el 1.6%.</div>
+  </div>
+
+  <div class="sub-heading">6b — Frecuencia: quién está quemando audiencia</div>
+  <div class="metric-explain">
+    <strong>¿Qué es la frecuencia?</strong> Cuántas veces ve el mismo anuncio una misma persona. Cuando sube demasiado, la gente deja de prestar atención y el coste se dispara.
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Campaña</th><th class="num">Alcance</th><th class="num">Frec. nov.</th><th class="num">Frec. oct.</th><th class="num">CTR enlace</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Monterrey MOFU (retargeting)</td><td class="num">6,129</td><td class="num" style="color:var(--bad)">3.78×</td><td class="num">3.12×</td><td class="num">0.836%</td><td><small style="color:var(--bad)">🔴 Saturada · cuarto mes de aviso</small></td></tr>
+        <tr><td>SIMPLIFICADA</td><td class="num">53,693</td><td class="num" style="color:var(--warn)">2.87×</td><td class="num">2.11×</td><td class="num">0.497%</td><td><small style="color:var(--warn)">⚠️ Supera el 2.5× fijado · CTR el más bajo</small></td></tr>
+        <tr><td>TEST ÁNGULOS</td><td class="num">107,744</td><td class="num">2.47×</td><td class="num">—</td><td class="num">4.034%</td><td><small>Nueva · CTR afectado por los anuncios anómalos</small></td></tr>
+        <tr><td>TEST FORMATOS</td><td class="num">60,744</td><td class="num">2.21×</td><td class="num">—</td><td class="num">1.662%</td><td><small>Nueva · 21 días activa</small></td></tr>
+        <tr><td>Monterrey TOFU</td><td class="num">48,777</td><td class="num">2.12×</td><td class="num">2.11×</td><td class="num">1.314%</td><td><small>Estable y sana</small></td></tr>
+        <tr><td>Retargeting ZMG</td><td class="num">48,005</td><td class="num">1.77×</td><td class="num">1.44×</td><td class="num">0.504%</td><td><small>Sana · CTR todavía bajo</small></td></tr>
+        <tr><td>SIMILARES</td><td class="num">26,252</td><td class="num">1.69×</td><td class="num">1.49×</td><td class="num">0.871%</td><td><small>Saludable</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-bad">
+    <div class="alert-icon">🔔</div>
+    <div><strong>Monterrey MOFU baja de precio, pero la audiencia sigue encogiendo.</strong> La frecuencia sube de 3.12× a <strong>3.78×</strong> y el alcance cae de 8,580 a 6,129 personas. Que el CPL haya bajado a $49.57 es una buena noticia, pero se apoya en un solo conjunto (Interactuaron 90 días) y en una audiencia cada vez más pequeña: no es sostenible. Es el cuarto mes que aparece en esta tabla. La campaña de interacción nueva (4c) es precisamente la herramienta para ensanchar esta audiencia.</div>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">🎨</div>
+    <div><strong>La SIMPLIFICADA entra en zona de desgaste.</strong> Pasa de 2.11× a 2.87× con el CTR de enlace más bajo de la cuenta (0.497%), y su alcance cae de 129,767 a 53,693 personas. Junto con su CPL de $82.71, es la señal más clara de agotamiento del mes. <em>Nota: el alcance de noviembre se calcula sumando los tramos de edad de cada campaña, porque las exportaciones no incluyen el total sin desglose.</em></div>
+  </div>
+</section>
+
+<!-- ===== 07 ===== -->
+<section class="section">
+  <p class="section-title">07</p>
+  <h2 class="section-heading">Análisis de Vídeo en Profundidad</h2>
+  <div class="metric-explain">
+    <strong>El apartado clave para producción.</strong> Las métricas de vídeo no dependen del problema de medición (ninguno de los 25 anuncios con patrón anómalo es un vídeo), así que todo lo de esta sección es dato fiable. Dejamos fuera la campaña de interacción porque persigue visualizaciones, no mensajes, y distorsionaría la comparación con octubre.
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title"><div class="card-accent"></div>Cómo leer las métricas de vídeo</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:6px"><strong style="color:var(--text)">Hook Rate</strong> — de cada 100 personas a las que se muestra el vídeo, cuántas se quedan más de 3 segundos. Mide la fuerza del arranque.</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:6px"><strong style="color:var(--text)">Retención 25 / 50 / 75 / 100%</strong> — de los que se quedaron esos 3 segundos, cuántos siguen viendo en cada tramo.</p>
+    <p style="font-size:12px;color:var(--muted)"><strong style="color:var(--text)">ThruPlay 15s</strong> — cuántos llegan a los 15 segundos. Es la medida más fiable de que el mensaje se ha entendido.</p>
+  </div>
+
+  <div class="sub-heading">7a — El funnel global de vídeo</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Calculado sobre las impresiones de los anuncios en vídeo de las campañas de mensajes (259,794 de las 857,222 del mes).</p>
+  <div class="card">
+    <div class="funnel-step"><div class="funnel-label">Impresiones</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:rgba(127,236,183,0.25)">259,794</div></div><div class="funnel-pct">100%</div></div>
+    <div class="funnel-step"><div class="funnel-label">3 segundos</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:20.4%;background:rgba(127,236,183,0.4)">52,988</div></div><div class="funnel-pct">20.4%</div></div>
+    <div class="funnel-step"><div class="funnel-label">25% del vídeo</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:8.33%;background:rgba(127,236,183,0.55)">21,650</div></div><div class="funnel-pct">8.3%</div></div>
+    <div class="funnel-step"><div class="funnel-label">50% del vídeo</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:4.79%;background:rgba(127,236,183,0.7)">12,455</div></div><div class="funnel-pct">4.8%</div></div>
+    <div class="funnel-step"><div class="funnel-label">75% del vídeo</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:3.55%;background:rgba(227,168,54,0.6)">9,220</div></div><div class="funnel-pct">3.5%</div></div>
+    <div class="funnel-step"><div class="funnel-label">95% del vídeo</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:2.69%;background:rgba(227,168,54,0.75)">6,979</div></div><div class="funnel-pct">2.7%</div></div>
+    <div class="funnel-step"><div class="funnel-label">Vídeo completo</div><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:2.34%;background:rgba(227,168,54,0.9)">6,077</div></div><div class="funnel-pct">2.3%</div></div>
+  </div>
+
+  <div class="sub-heading">Retención frente a octubre — mejora en todos los tramos, por segundo mes</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Tramo</th><th class="num">Noviembre</th><th class="num">Octubre</th><th class="num">Δ</th><th>Qué significa</th></tr></thead>
+      <tbody>
+        <tr><td>Hook Rate (se quedan 3 s)</td><td class="num" style="color:var(--good)">20.4%</td><td class="num">17.1%</td><td class="num" style="color:var(--good)">+3.3 pts</td><td><small>Los arranques enganchan más</small></td></tr>
+        <tr><td>Llega al 25% del vídeo</td><td class="num" style="color:var(--good)">40.9%</td><td class="num">36.2%</td><td class="num" style="color:var(--good)">+4.7 pts</td><td><small>Más gente supera el primer cuarto</small></td></tr>
+        <tr><td>Llega al 50%</td><td class="num">23.5%</td><td class="num">20.9%</td><td class="num" style="color:var(--good)">+2.6 pts</td><td><small>El cuerpo del guion aguanta mejor</small></td></tr>
+        <tr><td>Llega al 75%</td><td class="num">17.4%</td><td class="num">14.1%</td><td class="num" style="color:var(--good)">+3.3 pts</td><td><small>Mejora clara</small></td></tr>
+        <tr><td>Ve el vídeo completo</td><td class="num">11.5%</td><td class="num">9.0%</td><td class="num" style="color:var(--good)">+2.5 pts</td><td><small>Mejora clara</small></td></tr>
+        <tr><td>ThruPlay 15 segundos</td><td class="num">30.8%</td><td class="num">29.1%</td><td class="num" style="color:var(--good)">+1.7 pts</td><td><small>Supera el 30% por primera vez, pero no llega al 32% fijado</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading">7b — Vídeo frente a imagen estática</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title"><div class="card-accent" style="background:#a78bfa"></div>🎬 Vídeo</div>
+      <div class="kpi-value">$73.69</div>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">CPL · 392 conversaciones con $28,888<br>CTR enlace 0.473% · CPM $111.20<br>40.8% del presupuesto → 20.5% de las conversaciones</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="card-accent"></div>🖼️ Imagen estática</div>
+      <div class="kpi-value">$47.98 <span style="font-size:13px;color:var(--muted)">prudente</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">574 conversaciones con $27,540 sin anuncios anómalos<br>Según Meta: $27.16 (1,520 conv. con $41,283)<br>CTR enlace 1.049% · CPM $85.38 (prudente)</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Campaña (datos limpios)</th><th class="num">CPL vídeo</th><th class="num">CPL estático</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td>SIMPLIFICADA</td><td class="num">$101.60</td><td class="num">$48.88</td><td><small>Estático gana un 52%</small></td></tr>
+        <tr><td>Monterrey TOFU</td><td class="num">$58.21</td><td class="num">$38.93</td><td><small>Estático gana un 33%</small></td></tr>
+        <tr><td>SIMILARES</td><td class="num">$64.31</td><td class="num">$53.53</td><td><small>Estático gana un 17%</small></td></tr>
+        <tr><td>Retargeting ZMG</td><td class="num">$65.86</td><td class="num">$46.24 (4 conv.)</td><td><small>Poca muestra en estático</small></td></tr>
+        <tr><td>Monterrey MOFU</td><td class="num">$50.03</td><td class="num">—</td><td><small>Solo vídeo</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">⚖️</div>
+    <div><strong>El vídeo retiene mejor que nunca, pero convierte más caro que nunca.</strong> El CPL del vídeo sube de $51.06 (limpio de octubre) a <strong>$73.69</strong>, y el estático limpio de $32.21 a $47.98. El estático vuelve a ganar en las tres campañas donde compiten, ahora por más margen. La explicación está en 7c: dos vídeos (ADEUDOS v4 y Reel Axel) se llevan $19,161, el 66% de todo el gasto en vídeo, y los dos convierten por encima de $74.</div>
+  </div>
+
+  <div class="sub-heading">7c — Vídeo a vídeo: qué funciona y qué no</div>
+  <div class="metric-explain">Sumamos todas las copias de cada vídeo. Retención sobre quienes pasaron de 3 segundos.</div>
+
+  <div class="vcard" style="--accent-color:var(--good)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">Juan Pablo · "En este sector hay inmobiliarias…"</div><div class="vcard-meta">Monterrey TOFU · <strong style="color:var(--good)">el mejor vídeo de la cuenta, por tercer mes</strong></div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$721</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">19</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v" style="color:var(--good)">$37.93</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v" style="color:var(--good)">28.4%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v" style="color:var(--good)">57.5%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v" style="color:var(--good)">38.1%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v" style="color:var(--good)">34.6%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v" style="color:var(--good)">26.4%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v" style="color:var(--good)">50.4%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> vuelve a mejorar todas sus cifras de retención (TP15 del 48.7% al <strong>50.4%</strong>: la mitad de los que arrancan llega a los 15 segundos) y mantiene un CPL de $37.93, de los mejores de la cuenta. <strong>El problema es que recibe la mitad de presupuesto que en octubre</strong> ($1,472 → $721). Es el vídeo más probado de la cuenta y el que menos dinero mueve: hay que darle más.</div>
+  </div>
+
+  <div class="vcard" style="--accent-color:var(--bad)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">v4 · ADEUDOS (vídeo) — todas las copias</div><div class="vcard-meta">RTG ZMG, SIMPLIFICADA, MTY TOFU y MTY MOFU · <strong style="color:var(--bad)">el vídeo con más gasto de la cuenta</strong></div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$10,796</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">145</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v" style="color:var(--bad)">$74.45</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v">20.6%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v">32.5%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v">18.9%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v">12.4%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v" style="color:var(--bad)">7.9%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v">26.1%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> en octubre era el primer creativo a sustituir en el retargeting. En noviembre <strong>no solo sigue, sino que se ha extendido a cuatro campañas</strong> y se lleva el 15.2% de todo el presupuesto. En el retargeting de Guadalajara corre a $62.78 ($5,336, 85 conv.), peor que los $52.58 de octubre, y en la SIMPLIFICADA a $118.06. Su retención es la más baja de los vídeos grandes. Sigue siendo el cambio con más impacto pendiente.</div>
+  </div>
+
+  <div class="vcard" style="--accent-color:var(--warn)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">Reel Axel · Versión Largo — todas las copias</div><div class="vcard-meta">SIMPLIFICADA, MTY TOFU y MTY MOFU · <strong style="color:var(--warn)">el mismo vídeo, resultados opuestos según el público</strong></div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$8,365</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">81</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v" style="color:var(--bad)">$103.27</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v" style="color:var(--good)">26.9%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v">43.9%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v">24.7%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v">20.3%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v">14.4%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v" style="color:var(--good)">37.4%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> en octubre dijimos que había que dejarlo correr 30 días. Ya los tiene, y el veredicto está claro: en captación fría (SIMPLIFICADA) cuesta <strong>$121.34 por conversación</strong> con $6,067 de gasto, el peor dato de la cuenta. Pero la copia que corre en el retargeting de Monterrey cuesta <strong>$26.04</strong> ($599, 23 conv.). Engancha y retiene muy bien, pero solo convierte con gente que ya conoce AEVA. Es la misma lección que "¿Quién paga el Infonavit?" en octubre, al revés.</div>
+  </div>
+
+  <div class="vcard" style="--accent-color:var(--navy-mint)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">"¿Quién paga el Infonavit?" — todas las copias</div><div class="vcard-meta">RTG ZMG y SIMILARES · el segundo mejor en retención</div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$2,536</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">38</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v">$66.75</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v">15.8%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v">45.1%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v">32.1%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v">25.9%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v">17.4%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v" style="color:var(--good)">41.5%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> en octubre recomendamos sacarlo del retargeting, donde costaba el doble. En noviembre ha pasado lo contrario: <strong>dos tercios de su gasto están en el retargeting</strong> ($1,682 a $76.47), y en SIMILARES, donde funcionaba, solo ha recibido $536 (a $67.05). Pierde el CPL de $32.53 que tenía en octubre. Retiene igual de bien (41.5% a los 15 s): el problema es dónde corre, no el vídeo.</div>
+  </div>
+
+  <div class="vcard" style="--accent-color:var(--gold)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">Diana y Axel · "Municipios viables"</div><div class="vcard-meta">SIMPLIFICADA · nuevo en noviembre</div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$2,504</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">41</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v">$61.08</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v" style="color:var(--bad)">11.5%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v" style="color:var(--good)">75.2%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v">38.8%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v">28.2%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v">16.1%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v">22.0%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> el perfil contrario al Reel de Axel. Engancha poco (solo 11.5 de cada 100 se quedan 3 segundos, la mitad que la media) pero <strong>los que se quedan lo ven: el 75% llega al primer cuarto</strong>, la mejor cifra de la cuenta. Es el vídeo más barato de la SIMPLIFICADA ($61.08, frente a los $121 del Reel). Con un arranque más fuerte podría ser de los mejores: el contenido funciona, el primer segundo no.</div>
+  </div>
+
+  <div class="vcard" style="--accent-color:var(--good)">
+    <div class="vcard-top">
+      <div><div class="vcard-name">Juan Pablo · "Llevas años cargando con la deuda…"</div><div class="vcard-meta">Monterrey TOFU · la sorpresa del mes</div></div>
+      <div class="vcard-kpis">
+        <div class="vk"><div class="vk-l">Gasto</div><div class="vk-v">$1,385</div></div>
+        <div class="vk"><div class="vk-l">Conv.</div><div class="vk-v">37</div></div>
+        <div class="vk"><div class="vk-l">CPL</div><div class="vk-v" style="color:var(--good)">$37.42</div></div>
+        <div class="vk"><div class="vk-l">Hook</div><div class="vk-v">18.1%</div></div>
+      </div>
+    </div>
+    <div class="vret">
+      <div class="vr-c"><div class="vr-l">25%</div><div class="vr-v">33.9%</div></div>
+      <div class="vr-c"><div class="vr-l">50%</div><div class="vr-v">20.7%</div></div>
+      <div class="vr-c"><div class="vr-l">75%</div><div class="vr-v">15.3%</div></div>
+      <div class="vr-c"><div class="vr-l">100%</div><div class="vr-v">9.4%</div></div>
+      <div class="vr-c"><div class="vr-l">TP 15s</div><div class="vr-v">27.7%</div></div>
+    </div>
+    <div class="vcard-read"><strong>Lectura:</strong> en octubre lo pusimos como ejemplo de lo que no hay que hacer (abrir recordando la deuda retiene la mitad). Sigue reteniendo poco, pero <strong>convierte al mismo precio que el mejor vídeo de la cuenta</strong> ($37.42). Es un matiz importante a la receta: el arranque "dolor conocido" retiene peor, pero en el público de Intereses – Crédito de Monterrey, quien se queda escribe. No hay que descartarlo; hay que leerlo junto con el público al que se muestra.</div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">🧐</div>
+    <div><strong>Un vídeo para vigilar: "Caso real" (UGC).</strong> Con solo $145 de gasto tiene el Hook Rate más alto del mes (40.9%) y un ThruPlay del 50.4%, a la altura del mejor vídeo de la cuenta, con 3 conversaciones. La muestra es demasiado pequeña para sacar conclusiones, pero merece presupuesto para comprobarlo. Recordemos el caso de "Testimonio Ricardo" en octubre: enganchar mucho no garantiza convertir, y eso es lo que hay que medir.</div>
+  </div>
+
+  <div class="sub-heading">7d — La receta para la siguiente tanda, actualizada</div>
+  <div class="card">
+    <div class="card-title"><div class="card-accent" style="background:var(--good)"></div>✅ Lo que confirma noviembre</div>
+    <ul class="step-list">
+      <li><strong style="color:var(--text)">Revelar algo que el espectador no sabe</strong> sigue siendo el mejor arranque: "En este sector hay inmobiliarias…" retiene un 50.4% a los 15 segundos, tercer mes como referente.</li>
+      <li><strong style="color:var(--text)">El público importa tanto como el guion.</strong> Reel Axel cuesta $121 en captación y $26 en retargeting. "¿Quién paga el Infonavit?" funcionaba en captación y en retargeting no. Cada vídeo hay que asignarlo a su etapa, y no repetirlo en todas.</li>
+      <li><strong style="color:var(--text)">Un buen contenido con un mal primer segundo se pierde.</strong> "Municipios viables" retiene al 75% de quienes se quedan, pero solo se queda el 11.5%.</li>
+      <li><strong style="color:var(--text)">El estático sigue ganando en captación</strong>, y los formatos ganadores con datos limpios son el antes/después y los mensajes sobre propiedades ocupadas (4b).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 08 ===== -->
+<section class="section">
+  <p class="section-title">08</p>
+  <h2 class="section-heading">Cambios, Objetivos y Estado de la Cuenta</h2>
+
+  <div class="sub-heading">8a — Qué ha cambiado este mes</div>
+  <div class="change-card"><div class="change-dot" style="background:var(--navy-mint)"></div><div class="change-content"><div class="change-label" style="color:var(--navy-mint)">2 NOVIEMBRE · LANZAMIENTO</div><div class="change-title">TEST ÁNGULOS: seis mensajes en paralelo</div><div class="change-desc">Seis conjuntos (GEOGRÁFICO, ECONÓMICO, LEGALES, OCUPADAS, ABANDONADA y CONFIANZA) con 11 estáticos cada uno. $17,462 en el mes. Es donde se concentran 13 de los 25 anuncios con patrón anómalo.</div></div></div>
+  <div class="change-card"><div class="change-dot" style="background:var(--navy-mint)"></div><div class="change-content"><div class="change-label" style="color:var(--navy-mint)">9 NOVIEMBRE · LANZAMIENTO</div><div class="change-title">TEST FORMATOS: seis formatos de estático</div><div class="change-desc">ANTESDESPUÉS, BARDA, CARRUSEL, FOTONOVELA, RESEÑAS y TARJETACIFRA. $11,262 en 21 días. Sale el mejor conjunto limpio de la cuenta (ANTESDESPUÉS, $27.66). TARJETACIFRA se apaga el 16 de noviembre ($553, 3 conversaciones).</div></div></div>
+  <div class="change-card"><div class="change-dot" style="background:var(--gold)"></div><div class="change-content"><div class="change-label" style="color:var(--gold)">TODO EL MES · NUEVA CAMPAÑA</div><div class="change-title">Campaña de interacción a $22 diarios</div><div class="change-desc">$657 para 31,018 interacciones y 13,412 ThruPlays. Construye audiencia barata para el retargeting.</div></div></div>
+  <div class="change-card"><div class="change-dot" style="background:var(--bad)"></div><div class="change-content"><div class="change-label" style="color:var(--bad)">11 – 12 NOVIEMBRE · INCIDENCIA</div><div class="change-title">Entrega casi nula durante dos días</div><div class="change-desc">El 11 la cuenta solo gastó $371 y el 12 no entregó nada. El resto del mes la entrega fue normal.</div></div></div>
+
+  <div class="sub-heading">8b — Qué pedíamos en octubre y qué ha pasado</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Objetivo fijado para noviembre</th><th class="num">Meta</th><th class="num">Resultado</th><th>Veredicto</th></tr></thead>
+      <tbody>
+        <tr><td>Bajar el CPL de la cuenta (base limpia)</td><td class="num">&lt; $38</td><td class="num" style="color:var(--bad)">$59.16</td><td><small style="color:var(--bad)">❌ En la lectura prudente sube un 38.6%. Según Meta ($37.06) se cumpliría, pero depende de verificar la sección 02</small></td></tr>
+        <tr><td>Frecuencia del retargeting de Monterrey</td><td class="num">&lt; 2.5×</td><td class="num" style="color:var(--bad)">3.78×</td><td><small style="color:var(--bad)">❌ Empeora · cuarto mes</small></td></tr>
+        <tr><td>CPL del retargeting de Monterrey</td><td class="num">&lt; $50</td><td class="num" style="color:var(--good)">$49.57</td><td><small style="color:var(--good)">✅ Cumplido por poco (desde $72.27)</small></td></tr>
+        <tr><td>CTR de enlace del Retargeting ZMG</td><td class="num">&gt; 0.8%</td><td class="num">0.504%</td><td><small style="color:var(--warn)">⚠️ Mejora leve desde 0.445%</small></td></tr>
+        <tr><td>CPL del Retargeting ZMG</td><td class="num">&lt; $48</td><td class="num" style="color:var(--bad)">$56.05</td><td><small style="color:var(--bad)">❌ Estable · ADEUDOS v4 sigue siendo su vídeo principal</small></td></tr>
+        <tr><td>ThruPlay a 15 segundos</td><td class="num">&gt; 32%</td><td class="num">30.8%</td><td><small style="color:var(--warn)">⚠️ Casi · sube 1.7 puntos</small></td></tr>
+        <tr><td>CPL del vídeo (datos limpios)</td><td class="num">&lt; $45</td><td class="num" style="color:var(--bad)">$73.69</td><td><small style="color:var(--bad)">❌ Empeora desde $51.06</small></td></tr>
+        <tr><td>Conjuntos nuevos de la SIMPLIFICADA</td><td class="num">&lt; $40</td><td class="num" style="color:var(--bad)">$82.28</td><td><small style="color:var(--bad)">❌ El principal no baja de $80 tras 40 días</small></td></tr>
+        <tr><td>Público 55+ en el presupuesto</td><td class="num">&gt; 35%</td><td class="num">33.7%</td><td><small style="color:var(--warn)">⚠️ Avanza (30.9% → 33.7%)</small></td></tr>
+        <tr><td>CPL de Monterrey TOFU</td><td class="num">&lt; $35</td><td class="num" style="color:var(--bad)">$48.01</td><td><small style="color:var(--bad)">❌ Sube un 50.6%</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert alert-warn">
+    <div class="alert-icon">📋</div>
+    <div><strong>Balance: un objetivo cumplido, cuatro que avanzan y cinco que retroceden.</strong> El cumplido es el CPL del retargeting de Monterrey; los que avanzan son la retención de vídeo, el peso del 55+ y el CTR del Retargeting ZMG. Los que retroceden tienen un denominador común: <strong>la estructura antigua (SIMPLIFICADA, Monterrey TOFU y los vídeos ADEUDOS y Reel Axel) se ha encarecido en un mes de CPM mucho más alto</strong>, y el presupuesto nuevo se ha ido a los tests en lugar de a lo que ya ganaba con datos limpios.</div>
+  </div>
+
+  <div class="sub-heading">8c — Estado de la cuenta al cierre</div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-card-accent" style="background:var(--good)"></div>
+      <div class="dest-card-title">Estructura</div>
+      <div class="dest-metrics">
+        <div><div class="dest-metric-label">Campañas con gasto</div><div class="dest-metric-val">8</div></div>
+        <div><div class="dest-metric-label">Conjuntos con gasto</div><div class="dest-metric-val">26</div></div>
+        <div><div class="dest-metric-label">Conjuntos nuevos</div><div class="dest-metric-val" style="color:var(--navy-mint)">12</div></div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-accent" style="background:var(--gold)"></div>
+      <div class="dest-card-title">Creativos</div>
+      <div class="dest-metrics">
+        <div><div class="dest-metric-label">Con gasto en nov.</div><div class="dest-metric-val">332</div></div>
+        <div><div class="dest-metric-label">De los tests</div><div class="dest-metric-val" style="color:var(--navy-mint)">117</div></div>
+        <div><div class="dest-metric-label">Vídeo / estático</div><div class="dest-metric-val">42% / 58%</div></div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-card-accent" style="background:#60a5fa"></div>
+      <div class="dest-card-title">Medición</div>
+      <div class="dest-metrics">
+        <div><div class="dest-metric-label">Estado</div><div class="dest-metric-val" style="color:var(--warn)">A verificar</div></div>
+        <div><div class="dest-metric-label">Anuncios anómalos</div><div class="dest-metric-val">25</div></div>
+        <div><div class="dest-metric-label">CPL prudente</div><div class="dest-metric-val">$59.16</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 ===== -->
+<section class="section">
+  <p class="section-title">09</p>
+  <h2 class="section-heading">Conclusiones del Mes</h2>
+  <div class="metric-explain">Resumen de noviembre en cuatro preguntas: qué ha funcionado, qué no, qué haremos en diciembre y cómo mediremos si ha salido bien.</div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-priority" style="color:var(--good)">1 · ¿Qué ha funcionado?</div>
+      <div class="step-title">Los tests limpios, el retargeting de Monterrey y la retención de vídeo</div>
+      <ul class="step-list">
+        <li>Los tests dan dos ganadores limpios: <strong style="color:var(--text)">ANTESDESPUÉS ($27.66)</strong> y <strong style="color:var(--text)">OCUPADAS ($34.50)</strong>. En conjunto, los tests limpios ($50.56) rinden mejor que la estructura antigua ($60.96).</li>
+        <li>El retargeting de Monterrey baja de $72.27 a <strong style="color:var(--text)">$49.57</strong> (−31.4%) y cumple su objetivo.</li>
+        <li>La retención de vídeo mejora en todos los tramos por segundo mes: Hook Rate del 17.1% al 20.4% y ThruPlay 15s por encima del 30% por primera vez.</li>
+        <li>"En este sector hay inmobiliarias…" retiene un 50.4% a los 15 s y convierte a $37.93: tercer mes como referente.</li>
+        <li>Instagram Reels duplica presupuesto y sigue siendo el placement más barato con datos limpios ($32.71).</li>
+        <li>El público 55+ sigue siendo el más eficiente ($51.42 prudente frente a $64.27 del 35–54) y sube al 33.7% del gasto. Las mujeres convierten un 11% más barato que los hombres ($55.56 frente a $62.53).</li>
+      </ul>
+    </div>
+    <div class="step-card">
+      <div class="step-priority priority-urgent">2 · ¿Qué no ha funcionado?</div>
+      <div class="step-title">La medición vuelve a ser dudosa y la estructura antigua se encarece</div>
+      <ul class="step-list">
+        <li>25 anuncios repiten la huella del error de octubre: 49.5% de las conversaciones con el 19.4% del gasto. Sin verificarlo, el CPL de referencia es $59.16, no $37.06.</li>
+        <li>La SIMPLIFICADA se dispara a $82.71 con datos limpios y frecuencia 2.87×.</li>
+        <li>Monterrey TOFU sube de $31.87 a $48.01; su conjunto de Segmentación Abierta pasa de $38.22 a $92.43.</li>
+        <li>ADEUDOS v4 no se ha sustituido: se ha extendido a cuatro campañas y se lleva el 15.2% del presupuesto a $74.45.</li>
+        <li>Reel Axel cuesta $121.34 en captación fría tras sus 30 días de prueba.</li>
+        <li>El CPM sube un 45.2%: el mismo dinero compra bastante menos audiencia que en octubre.</li>
+        <li>Siguen pendientes la ampliación del retargeting de Monterrey (frecuencia 3.78×), la exclusión del 18–24 y la de Instagram Feed ($102.85).</li>
+        <li>El retargeting de Monterrey gasta el 58% fuera de Nuevo León: su mejora no se puede atribuir a Monterrey.</li>
+      </ul>
+    </div>
+    <div class="step-card">
+      <div class="step-priority priority-important">3 · ¿Qué acciones tomamos en diciembre?</div>
+      <div class="step-title">Verificar, apagar lo que no rinde y mover el presupuesto a lo limpio</div>
+      <ul class="step-list">
+        <li><strong style="color:var(--text)">Verificar los 25 anuncios con patrón anómalo</strong> contando los WhatsApp reales de noviembre. Si no cuadran, apagarlos como en octubre.</li>
+        <li>Escalar ANTESDESPUÉS y OCUPADAS, y el anuncio v2 ANTESDESPUÉS ($20.16).</li>
+        <li>Reducir la SIMPLIFICADA: sacar Reel Axel de captación fría y llevarlo al retargeting, donde cuesta $26.</li>
+        <li>Sustituir ADEUDOS v4 en el Retargeting ZMG y quitar sus copias de captación.</li>
+        <li>Devolver "¿Quién paga el Infonavit?" a captación (SIMILARES) y subir presupuesto a "En este sector hay inmobiliarias…".</li>
+        <li>Monterrey TOFU: recortar Segmentación Abierta y reforzar Intereses – Crédito.</li>
+        <li>Limitar el retargeting de Monterrey a Nuevo León y usar la campaña de interacción para ensanchar su audiencia.</li>
+        <li>Excluir Instagram Feed y el tramo 18–24; seguir subiendo Instagram Reels.</li>
+        <li>Rehacer los primeros segundos de "Municipios viables" y dar prueba con presupuesto al UGC "Caso real".</li>
+      </ul>
+    </div>
+    <div class="step-card">
+      <div class="step-priority priority-mid">4 · ¿Qué esperamos mejorar y cómo lo mediremos?</div>
+      <div class="step-title">Objetivos medibles para diciembre</div>
+      <ul class="step-list">
+        <li>Cerrar la verificación de los anuncios anómalos antes del 10 de diciembre y reportar un CPL único y fiable.</li>
+        <li>Bajar el CPL prudente de la cuenta por debajo de $50 (hoy $59.16).</li>
+        <li>Que la SIMPLIFICADA baje de $60 o se reduzca a la mitad su presupuesto (hoy $82.71).</li>
+        <li>Que ANTESDESPUÉS y OCUPADAS mantengan su CPL limpio por debajo de $40 al escalar.</li>
+        <li>Que Monterrey TOFU vuelva por debajo de $40 (hoy $48.01).</li>
+        <li>Bajar la frecuencia del retargeting de Monterrey por debajo de 3× ampliando su audiencia (hoy 3.78×).</li>
+        <li>Que el CPL del vídeo baje de $60 (hoy $73.69) y el ThruPlay 15s supere el 32% (hoy 30.8%).</li>
+        <li>Que el público 55+ supere el 35% del presupuesto (hoy 33.7%).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="conclusion-body" style="margin-top:28px">
+    <p>Noviembre es, según Meta, el mejor mes de la historia de la cuenta: <strong>1,911 conversaciones a $37.06</strong>, con casi el doble de inversión que en octubre. Pero no lo podemos dar por bueno todavía. Veinticinco anuncios, casi todos de las dos campañas de test, concentran la mitad de esas conversaciones con exactamente la misma huella que el conjunto que contaba de más en octubre: CTR disparado, CPL de un solo dígito y muy pocas conversaciones por clic. La anomalía es de anuncio, no de ángulo, y crece a lo largo del mes mientras el resto de la cuenta se mantiene estable.</p>
+    <p>Por eso la cifra de referencia de noviembre es la prudente: <strong>965 conversaciones a $59.16</strong>, un 38.6% más caras que los $42.68 corregidos de octubre. Y aquí está la lectura de fondo del mes: con independencia de la medición, <strong>la estructura que venía de octubre se ha encarecido</strong>. La SIMPLIFICADA va a $82.71, Monterrey TOFU a $48.01 y SIMILARES a $56.55, en un mes en el que el CPM ha subido un 45%. Los anuncios sospechosos estaban tapando ese deterioro, sobre todo en la segunda mitad del mes.</p>
+    <p>Lo bueno es que los tests, leídos con datos limpios, sí han servido: <strong>ANTESDESPUÉS ($27.66) y OCUPADAS ($34.50)</strong> son los dos mejores conjuntos de la cuenta con volumen, y en conjunto los tests limpios rinden mejor que la estructura antigua. El vídeo sigue mejorando en retención por segundo mes y deja una lección muy clara: <strong>el mismo vídeo puede costar $26 o $121 según a quién se le muestre</strong>. Reel Axel funciona en retargeting y no en captación; "¿Quién paga el Infonavit?", al revés.</p>
+    <p>Diciembre empieza con una tarea antes que ninguna otra: <strong>contar los WhatsApp reales de noviembre</strong> y resolver qué cifra es la verdadera. A partir de ahí, el plan es sencillo: apagar lo que no cuadre, quitar presupuesto a lo que se ha agotado (SIMPLIFICADA, ADEUDOS v4, Reel Axel en frío) y llevarlo a lo que gana con datos limpios.</p>
+  </div>
+
+  <div class="conclusion-highlight">
+    <div class="conclusion-highlight-title">◆ Los tres focos de diciembre 2026</div>
+    <ul class="foco-list">
+      <li><strong>Foco 1 — Resolver la medición.</strong> Contrastar las 1,911 conversaciones de Meta con los WhatsApp reales. Si la diferencia se acerca a las 946 de los anuncios anómalos, apagarlos y fijar $59.16 como base de diciembre.</li>
+      <li><strong>Foco 2 — Quitar presupuesto a lo agotado.</strong> La SIMPLIFICADA ($16,626 a $82.71) y las copias de ADEUDOS v4 fuera de ella ($8,199 a $66.66) suman $24,825: el 35% del presupuesto de noviembre en lo que más se ha encarecido.</li>
+      <li><strong>Foco 3 — Escalar lo que gana con datos limpios.</strong> ANTESDESPUÉS, OCUPADAS, Intereses – Crédito de Monterrey, Instagram Reels, el público 55+ y "En este sector hay inmobiliarias…". Y limitar el retargeting de Monterrey a Nuevo León, que hoy solo recibe el 42% de su gasto.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="report-footer">
+  <div><div class="footer-brand">Navy Marketing</div><div>Reporte generado · Diciembre 2026 · Datos: Noviembre 2026</div></div>
+  <div style="text-align:right"><div>Grupo AEVA Inmobiliaria · Meta Ads</div><div>Elaborado por Carlos · Navy Marketing</div></div>
+</footer>
+
+</body>
+</html>
